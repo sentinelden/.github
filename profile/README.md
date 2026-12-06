@@ -27,26 +27,28 @@ writing from Vancouver, British Columbia. Founded by
 Every SDK ships as a code-signed `.xcframework` on iOS and a SHA-256-verified
 `.aar` under `com.sentinelden` on Android, published under a registered Apple
 Developer Team ID you can check yourself at
-[/verify](https://sentinelden.com/verify). One idiomatic entry point, one typed
-error surface, no swizzling in your release build. Learn one SDK and you know
-all twelve, on either platform.
+[/verify](https://sentinelden.com/verify). Install them with Swift Package
+Manager or Gradle from our licensed repositories (ManifestGuard for iOS is
+download-only), or download them from the dashboard. One idiomatic entry point,
+one typed error surface, no swizzling in your release build, and each SDK's
+documentation lists where its iOS and Android builds differ.
 
 ## What we ship
 
 | | Product | What it does |
 |---|---|---|
-| **Runtime** | [RuntimeGuard](https://sentinelden.com/sdk/runtimeguard) | Jailbreak, debugger and dylib-injection detection, integrity attestation, App Attest cross-signing, risk-scored reports |
+| **Runtime** | [RuntimeGuard](https://sentinelden.com/sdk/runtimeguard) | Jailbreak, root, debugger and hooking detection, app integrity checks, App Attest and Play Integrity, risk-scored reports |
 | | [BehaviorGuard](https://sentinelden.com/sdk/behaviorguard) | Continuous behavioral biometrics: touch dynamics, motion, keyboard rhythm, with on-device baseline learning |
-| | [PresenceKit](https://sentinelden.com/sdk/presencekit) | NPU-pinned presence verification: liveness, gaze, face-region pinning beyond Face ID |
+| | [PresenceKit](https://sentinelden.com/sdk/presencekit) | Continuous on-device presence verification across motion, camera and microphone, with challenge-response liveness |
 | **Data** | [PayloadGuard](https://sentinelden.com/sdk/payloadguard) | Multi-pin SPKI TLS validation plus ECDH and AES-256-GCM payload encryption above TLS, with replay-bound AAD |
 | | [EnclaveVault](https://sentinelden.com/sdk/enclavevault) | Typed wrapper around the Secure Enclave and Android Keystore, with policy-drift refusal on bootstrap |
-| | [RedactKit](https://sentinelden.com/sdk/redactkit) | On-device PII redaction across visual, audio and text, routed across the Neural Engine, GPU and CPU |
-| **Surface** | [ScreenGuard](https://sentinelden.com/sdk/screenguard) | Capture protection, forensic HMAC watermarks, ReplayKit-bypass defenses |
-| | [InputGuard](https://sentinelden.com/sdk/inputguard) | Secure keyboard, clipboard isolation, paste-source attestation |
+| | [RedactKit](https://sentinelden.com/sdk/redactkit) | On-device PII redaction across visual, audio and text, under one declarative policy |
+| **Surface** | [ScreenGuard](https://sentinelden.com/sdk/screenguard) | Capture protection, and forensic HMAC watermarks that tie a leaked photo of the screen to a user, session and device |
+| | [InputGuard](https://sentinelden.com/sdk/inputguard) | Randomized secure keyboard, encrypted in-process clipboard, BIP-39 seed-phrase checks |
 | **Agents** | [AgenticGuard](https://sentinelden.com/sdk/agenticguard) | On-device LLM agent sandbox: typed tool registry, fail-closed intent verification, egress policy, hash-chained audit trail |
 | | [IntentKit](https://sentinelden.com/sdk/intentkit) | Offline SLM intent engine, natural language to structured tool calls, Ed25519-signed model artifacts |
 | | [AnomalyKit](https://sentinelden.com/sdk/anomalykit) | On-device anomaly detection across telemetry, sensors, acoustics and behavior |
-| **Audit** | [ManifestGuard](https://sentinelden.com/sdk/manifestguard) | Debug-only privacy-manifest auditor, compiles to nothing in Release |
+| **Audit** | [ManifestGuard](https://sentinelden.com/sdk/manifestguard) | Debug-only privacy-manifest auditor that drafts `PrivacyInfo.xcprivacy` from the Required Reason APIs your app calls |
 | | [SentinelDen Studio](https://sentinelden.com/audit) | Notarized macOS app auditing `.ipa`, `.app`, `.apk` and `.aab` against OWASP MASVS, with SARIF, CycloneDX SBOM and PDF output |
 
 Source for the commercial products is closed. The integration references at
@@ -59,11 +61,10 @@ with its limits stated.
 **[xcprivacy-lint](https://github.com/sentinelden/xcprivacy-lint)** &nbsp;·&nbsp; MIT
 
 A Swift CLI that validates an iOS `PrivacyInfo.xcprivacy` manifest against the
-API surface a binary actually touches. At v0.3.0 it reads thin and fat Mach-O,
+API surface a binary actually touches. At v0.3.1 it reads thin and fat Mach-O,
 resolves `.app`, `.ipa`, `.xcframework` and `.xcarchive` inputs, and reports
 missing declarations, over-declarations and invalid reason codes as text, JSON,
-GitHub annotations or SARIF. The same validation ships embedded in Studio.
-Contributions welcome.
+GitHub annotations or SARIF. Contributions welcome.
 
 ## Free tooling
 
@@ -86,10 +87,10 @@ were built to solve. No vendor fluff. [RSS](https://sentinelden.com/rss.xml).
 
 - Jailbreak detection beyond `sysctl`, layered Frida detection, Mach-O integrity
 - TLS pinning under cert rotation, payload encryption above TLS, defeating MITM
-- Secure Enclave residency, `biometryCurrentSet` vs `biometryAny`, App Attest cross-signing
+- Secure Enclave residency, `biometryCurrentSet` vs `biometryAny`, App Attest
 - On-device LLM agent sandboxing, prompt injection in production, Foundation Models tool-calling
 - Offline SLM intent extraction, INT4 quantization budgets, MLX vs Core ML backend selection
-- Continuous behavioral biometrics, NPU-pinned liveness, signals beyond Face ID
+- Continuous behavioral biometrics, liveness challenges, signals beyond Face ID
 - On-device PII redaction across visual, audio and text on one policy surface
 - Sensor and acoustic anomaly detection, Bayesian fusion across modalities
 - OWASP MASVS on a real `.ipa`, macOS hardened-runtime entitlements, SARIF for CI
