@@ -21,8 +21,8 @@
 ---
 
 Vendor-grade iOS and Android security SDKs, binary-audit tooling, and engineering
-writing from Vancouver, British Columbia. Founded by
-[Muhammad Khan](https://github.com/iamuhammadkhan).
+writing from Vancouver, British Columbia. Sentinel Den is the brand of
+Sentinel Den Software Inc. ([legal](https://sentinelden.com/legal)).
 
 Every SDK ships as a code-signed `.xcframework` on iOS and a SHA-256-verified
 `.aar` under `com.sentinelden` on Android, published under a registered Apple
